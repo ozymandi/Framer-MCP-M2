@@ -57,7 +57,9 @@ Done on 09.12.2026:
   `framer-m3` / `framer-m3-dsl` and showed unchanged files as modified.
 - `framer-m3` connected on the laptop: Claude Code (user scope, level
   `create`) and OpenCode (level `edit`; old `framer` / `framer-design`
-  disabled, backup `~/.config/opencode/opencode.json.bak-m3`).
+  disabled, backup `~/.config/opencode/opencode.json.bak-m3`). After the
+  restart the OpenCode log shows `framer-m3` connected with 3 tools and
+  no M1/M2 servers.
 
 ## Next step
 
@@ -66,7 +68,6 @@ Done on 09.12.2026:
   `git fetch origin`, `git branch -u origin/main main`), then pull. If
   git then shows unchanged files as modified, run
   `git add --renormalize .` once. Then `node m3/scripts/install-skills.mjs`.
-- Restart OpenCode on the laptop so it loads `framer-m3`.
 - Still not checked live (from parity task 11.1): writing a redirect
   (needs a paid plan), a successful `design.export_svg` (no vector node on
   `lenekob-test`), branch writes (change the project's branch state).
