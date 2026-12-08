@@ -81,9 +81,6 @@ Done on 09.12.2026:
   or remove the entries (designer's call).
 - `lenekob-test` now has a draft locale `uk` (id `qI9NvFWh5`), created for
   the l10n test; the API cannot remove locales, only the Framer UI can.
-- This repo: `package-lock.json` has an uncommitted change (npm added
-  `"peer": true` to two entries) and `openspec/` is untracked with no
-  changes in it. Commit, discard or leave (designer's call).
 - `find-dl.mjs` with a plaintext key is no longer in the repo root.
 
 ## Phase history
