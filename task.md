@@ -124,8 +124,8 @@ approved 22.12.2026): done, 17 of 17 tasks, archived as
 - Claude Code (`create`) and OpenCode (`edit`) both run the new build after a
   restart.
 
-**M3 change `m3-vulcan-canvas`** (22.12.2026): done, 17 of 17 tasks, not archived
-yet. 238 unit tests and 110 live checks pass.
+**M3 change `m3-vulcan-canvas`** (22.12.2026): done, 17 of 17 tasks, archived as
+`2026-12-22-m3-vulcan-canvas`; main specs now hold 83 requirements. 238 unit tests and 110 live checks pass.
 
 - Native vectors are not possible: `addSVG` fails on Framer's server for any
   markup. Designer's decision: one code component, `M3Svg.tsx`, added to a
@@ -152,7 +152,9 @@ yet. 238 unit tests and 110 live checks pass.
 
 ## Next step
 
-- Archive `m3-vulcan-canvas`. Scope of the two changes:
+- No open OpenSpec change. Candidates: the two M3 fixes above, the section
+  library (needs the designer to choose sections; urgent while the DSL
+  works), a trial of the official Framer MCP. Scope of the two changes:
   1. `m3-framer-api-5-2-1`: see above. Reading l10n group by group was
      dropped: `l10n.groups` counts all groups anyway.
   2. `m3-vulcan-canvas`: SVG insertion (`addSVG`, check live first, it takes
