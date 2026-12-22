@@ -166,7 +166,11 @@ menu, cards; neutral frame, Inter, one accent; steps: 1 button + menu, 2 hero,
   designer's OK): the phone menu opens to the full screen, closes by the icon
   and by a tap on a link, scrolls to the section; rows are 56 px and full
   width; the active link gets the accent by itself; no side scroll at 375,
-  900 and 1280. Not clicked: the open menu on a tablet.
+  900 and 1280. The tablet menu opens, closes by
+  a tap on a link and scrolls (checked 22.12.2026).
+- The bottom button is hidden in the `Tablet open` variant (it doubled the one
+  in the bar; designer's decision 22.12.2026), the phone keeps it. Published
+  22.12.2026 16:47 UTC with the designer's OK and checked in a browser.
 - Fixed parts: the accent of the active and hovered desktop link is set in the
   library (link style), not a parameter; no accent inside the phone panel;
   a logo image has a fixed 160x32 place.
@@ -199,7 +203,11 @@ menu, cards; neutral frame, Inter, one accent; steps: 1 button + menu, 2 hero,
   hover). The width fills the column, no phone or tablet variants. Checked by
   render on the draft `/lib-cards-test` in `lenekob-test` at column widths 352,
   361 and 335: sizes match the mockup, texts, photos, icon and colors are set
-  from the site. Hover checked as a render of the variant, not in a browser.
+  from the site. In a browser (home page of `dimentia`, section Services, grid
+  3 / 2 / 1, published 22.12.2026 16:44 UTC with the designer's OK): hover of
+  all three (title in the accent, photo 1.04, darker service border) runs
+  smoothly and goes back, a click opens the link, no side scroll at 1280, 900
+  and 375.
   Accepted by the designer (22.12.2026).
   - The icon is an SVG text parameter (`LibIcon.tsx` in `dimentia`, a mask):
     single-colour icons only, the color is the accent.
@@ -226,8 +234,8 @@ menu, cards; neutral frame, Inter, one accent; steps: 1 button + menu, 2 hero,
 ## Next step
 
 - The first set of the section library is ready (button, menu, 3 heroes,
-  3 cards). Not done: hover and clicks of the cards in a browser (needs
-  `dimentia` published). Candidates: the next sections (urgent while the DSL
+  3 cards), checked in a browser except the heroes, which are not on a
+  published page yet. Candidates: the next sections (urgent while the DSL
   works), a trial of the official Framer MCP. Scope of the two changes:
   1. `m3-framer-api-5-2-1`: see above. Reading l10n group by group was
      dropped: `l10n.groups` counts all groups anyway.
