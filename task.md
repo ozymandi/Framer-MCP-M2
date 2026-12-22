@@ -122,6 +122,17 @@ the M3 registry (`lenekob-test` inserts from it by `insertURL`):
   sections (hero, cards, menus, buttons) into the library while the DSL
   works; build forms per site or keep them in a site template (copying a
   template with a form is not checked); use the official MCP for the rest.
+- Fallback plan, not started: our own Framer plugin in the open editor,
+  bridged to the MCP the way Haron works in Figma.
+  - Gives: independence from the Server API and its future price, access to
+    the current selection, no key per project.
+  - Does not give: a DSL replacement (the Plugin API and the Server API share
+    most classic methods, so variants, forms and overlays most likely stay
+    out of reach) or background work (the editor must be open).
+  - Check first, small test: whether a Framer plugin may connect to a local
+    server on this computer. Without that the idea does not work.
+  - Start it if the Server API price does not suit us, or if work on the
+    selection inside the editor is needed.
 - Restart Claude Code and OpenCode so M3 loads `dimentia`.
 - HOMEPC: add the GitHub remote in `E:/Projects/framer-api-audit`
   (`git remote add origin https://github.com/ozymandi/framer-api-audit.git`,
