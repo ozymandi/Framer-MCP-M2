@@ -150,9 +150,60 @@ approved 22.12.2026): done, 17 of 17 tasks, archived as
   transparent by default; setting a layout resets the height of the page's
   root frame.
 
+**Section library in `dimentia`** (22.12.2026, designer's choices: hero,
+menu, cards; neutral frame, Inter, one accent; steps: 1 button + menu, 2 hero,
+3 cards, each with the designer's OK):
+
+- Step 1 built from the approved mockup: `Button` (Primary, Secondary, hover)
+  and `Menu` (Desktop, Tablet, Phone, Tablet open, Phone open). Links are a
+  list of any length; texts, links and colors are parameters.
+- Checked in `lenekob-test` (drafts `/m3-lib-sections`, `/lib-menu-test`):
+  texts, links and colors set from the site work; M3 switches the menu variant
+  for tablet and phone with `design.set_attributes` on the breakpoint's copy
+  of the instance (id = breakpoint id + node id), no DSL.
+- Checked in a browser on the published test page
+  <https://poised-daffodil-837620.framer.app> (`dimentia`, published with the
+  designer's OK): the phone menu opens to the full screen, closes by the icon
+  and by a tap on a link, scrolls to the section; rows are 56 px and full
+  width; the active link gets the accent by itself; no side scroll at 375,
+  900 and 1280. Not clicked: the open menu on a tablet.
+- Fixed parts: the accent of the active and hovered desktop link is set in the
+  library (link style), not a parameter; no accent inside the phone panel;
+  a logo image has a fixed 160x32 place.
+- Rules found, for the next steps and for M3:
+  - `dsl.apply` in a new connection does not see a component's variables until
+    the component is read (`dsl.serialize`); M3 does this only for pages.
+  - Create page breakpoints one per call and set the width in the next call.
+    Created together, the phone frame kept a computed width of 1200 and the
+    published media rules were wrong. Check `getRect` before publishing.
+  - `100vh` works only on a frame inside a variant, not on the variant.
+  - Variants copy overrides when created: later changes to the closed variant
+    do not reach the open one.
+  - Items of a list control take field ids as keys; an anchor is `/#id`, a bare
+    `#id` drops the links of the list.
+- Step 1 accepted by the designer (22.12.2026).
+- Step 2 built from the approved mockup: `Hero center`, `Hero split`,
+  `Hero photo`, each with Desktop, Tablet, Phone. Checked by render on the
+  draft `/lib-hero-test` in `lenekob-test`: default and custom texts, colors,
+  second button off, photo, overlay strength. Accepted by the
+  designer (22.12.2026). Not checked in a browser.
+- M3 fixes found by the library: OpenSpec change `m3-library-fixes`, 7 of 7
+  tasks, archived 22.12.2026, commit `d4596cb`, pushed. Image parameters take a URL or a file;
+  parameters are set only after Framer has loaded them (before that it dropped
+  them all without an error), unknown names come back as a `warning`;
+  `dsl.apply` finds the variables of a component; `design.add_frame` without a
+  fill is transparent; the page frame keeps its height. 248 unit tests and 117
+  live checks passed. Needs a restart of Claude Code and OpenCode.
+- Step 3, cards (service, project, article): mockup first, then the build.
+- Temporary ids of `dsl.apply` live as long as the connection: use new
+  ones for every component.
+- Drafts to remove when not needed: `/m3-lib-sections`, `/lib-menu-test`
+  (older builds of the menu), `/lib-hero-test`, all in `lenekob-test`.
+
 ## Next step
 
-- No open OpenSpec change. Candidates: the two M3 fixes above, the section
+- Step 3 of the section library: mockup of the cards. No open OpenSpec
+  change. Candidates: the section
   library (needs the designer to choose sections; urgent while the DSL
   works), a trial of the official Framer MCP. Scope of the two changes:
   1. `m3-framer-api-5-2-1`: see above. Reading l10n group by group was
