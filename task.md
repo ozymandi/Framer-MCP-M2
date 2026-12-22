@@ -124,10 +124,32 @@ approved 22.12.2026): done, 17 of 17 tasks, archived as
 - Claude Code (`create`) and OpenCode (`edit`) both run the new build after a
   restart.
 
+**M3 change `m3-vulcan-canvas`** (22.12.2026): 14 of 17 tasks, not committed
+yet. 238 unit tests and 110 live checks pass.
+
+- Native vectors are not possible: `addSVG` fails on Framer's server for any
+  markup. Designer's decision: one code component, `M3Svg.tsx`, added to a
+  project on the first `design.add_svg`; `design.set_svg` replaces the markup.
+- New: exact position, background image, gradient, border and font in
+  `design.*`; uploads and SVG from disk; `design.screenshot` with `saveTo`.
+  Local files only in folders listed in `M3_FILES_DIRS` (none by default).
+- `vulcan` skill: `references/framer.md` written, not proven on a poster yet.
+- Fonts for the trial poster (Roc Grotesk and Helvetica Neue are not in
+  Framer's catalog), measured against the source, designer's OK pending:
+  Zalando Sans Expanded 900 for the title (width -2.2 %), Switzer 600 for
+  small text (+0.2 %). Sheet: `skull-poster/_work/framer_fonts.png`.
+- Fonts cannot be uploaded to Framer through the API (only in the editor),
+  and custom fonts are not visible to the classic API. Adobe Fonts files may
+  not be uploaded to a site builder (per Adobe's FAQ as quoted by search; the
+  page itself was not opened): only Adobe's embed code.
+- Claude Code has `M3_FILES_DIRS=C:/Projects/Flow/projects` (designer's OK);
+  OpenCode has no file access.
+- Open: check it after a restart, trial poster (spec first), then update
+  `framer.md`.
+
 ## Next step
 
-- `m3-vulcan-canvas` (planned, 0 of 17 tasks); it starts with the live
-  `addSVG` check. Scope of the two changes:
+- Finish `m3-vulcan-canvas` (7.1, 7.3, 7.4). Scope of the two changes:
   1. `m3-framer-api-5-2-1`: see above. Reading l10n group by group was
      dropped: `l10n.groups` counts all groups anyway.
   2. `m3-vulcan-canvas`: SVG insertion (`addSVG`, check live first, it takes
