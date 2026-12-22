@@ -190,7 +190,18 @@ menu, cards; neutral frame, Inter, one accent; steps: 1 button + menu, 2 hero,
   `Hero photo`, each with Desktop, Tablet, Phone. Checked by render on the
   draft `/lib-hero-test` in `lenekob-test`: default and custom texts, colors,
   second button off, photo, overlay strength. Accepted by the
-  designer (22.12.2026). Not checked in a browser.
+  designer (22.12.2026). Checked in a browser on the page `/hero` of
+  `dimentia` (published 22.12.2026 16:50 UTC with the designer's OK) at 1280,
+  900 and 375: sizes match the mockup, photos load, no side scroll.
+  - `Hero split`, Desktop: the content is at most 1200 px wide and centered
+    (each column `maxWidth` 568, gap 64; designer's decision 22.12.2026).
+    Tablet and Phone have no limit. Published 22.12.2026 16:55 UTC with the
+    designer's OK, checked in a browser at 1920, 1280, 900 and 375.
+  - Screenshots of a freshly inserted instance came out blank 3 times (also
+    for the unchanged `Hero center`), the cause is not known: check in a
+    browser before looking for a fault in the component.
+  - A new page root has a fixed height of 1080 and crops the page: set its
+    height to `fit-content` in a separate call.
 - M3 fixes found by the library: OpenSpec change `m3-library-fixes`, 7 of 7
   tasks, archived 22.12.2026, commit `d4596cb`, pushed. Image parameters take a URL or a file;
   parameters are set only after Framer has loaded them (before that it dropped
@@ -234,8 +245,7 @@ menu, cards; neutral frame, Inter, one accent; steps: 1 button + menu, 2 hero,
 ## Next step
 
 - The first set of the section library is ready (button, menu, 3 heroes,
-  3 cards), checked in a browser except the heroes, which are not on a
-  published page yet. Candidates: the next sections (urgent while the DSL
+  3 cards), all checked in a browser. Candidates: the next sections (urgent while the DSL
   works), a trial of the official Framer MCP. Scope of the two changes:
   1. `m3-framer-api-5-2-1`: see above. Reading l10n group by group was
      dropped: `l10n.groups` counts all groups anyway.
