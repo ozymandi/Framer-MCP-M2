@@ -108,7 +108,7 @@ the M3 registry (`lenekob-test` inserts from it by `insertURL`):
   created the page.
 
 **M3 change `m3-framer-api-5-2-1`** (OpenSpec in `framer-api-audit`, plan
-approved 22.12.2026): implemented, 15 of 17 tasks, not committed yet.
+approved 22.12.2026): implemented, 16 of 17 tasks, pushed (`d5abf06`).
 
 - framer-api 5.2.1; 199 unit tests and 82 live checks pass.
 - DSL prompt and all 22 guides saved to `m3/.cache` on the laptop
@@ -119,12 +119,13 @@ approved 22.12.2026): implemented, 15 of 17 tasks, not committed yet.
   fixed: `padding: { vertical, horizontal }` was sent to Framer as 0.
 - `agent_only` in a new connection: M3 now also reads the page's children
   and retries. The failure could not be reproduced on demand (seen twice,
-  cured once by that step), so task 5.1 stays open.
-- Open: 5.1 (above) and 7.2 (check both clients after a restart).
+  cured once by that step); 5.1 closed on these terms by the designer.
+- Open: 7.2. Claude Code checked after a restart; OpenCode still has to be
+  restarted and checked.
 
 ## Next step
 
-- Finish `m3-framer-api-5-2-1` (5.1, 7.2), commit, archive; then
+- Finish `m3-framer-api-5-2-1` (7.2: OpenCode), archive; then
   `m3-vulcan-canvas` (planned, 0 of 17 tasks). Scope of the two changes:
   1. `m3-framer-api-5-2-1`: see above. Reading l10n group by group was
      dropped: `l10n.groups` counts all groups anyway.
@@ -148,7 +149,7 @@ approved 22.12.2026): implemented, 15 of 17 tasks, not committed yet.
     server on this computer. Without that the idea does not work.
   - Start it if the Server API price does not suit us, or if work on the
     selection inside the editor is needed.
-- Restart Claude Code and OpenCode so M3 loads `dimentia`.
+- Restart OpenCode so it loads the new M3 build and `dimentia`.
 - HOMEPC, while the Framer methods still work: after pulling M3, build it and
   run `npm run save-reference -- <alias>` (the copy is local per machine).
 - HOMEPC: add the GitHub remote in `E:/Projects/framer-api-audit`
