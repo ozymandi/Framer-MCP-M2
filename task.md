@@ -232,10 +232,16 @@ menu, cards; neutral frame, Inter, one accent; steps: 1 button + menu, 2 hero,
 - M3 fix after the archive, commit `49de983`, pushed: parameters of an instance placed
   before the connection were not found on a cold connection; M3 now reads the
   node first (`readyControls`). 249 unit tests, canvas live section 37 passed.
-- Known limit: with several connections at once some land on a fresh Framer
-  server, where the classic API does not see a node of a page not opened yet.
-  M3 answers `agent_only` then (2 of 6 calls), nothing is lost silently.
-  Repeating the call later helps. Candidate for an automatic retry.
+- M3 fixes for pages and grids: OpenSpec change `m3-page-and-grid-fixes`, 7 of
+  7 tasks, archived 22.12.2026, commit `cd6c10d`, pushed. 254 unit tests and 132 live checks
+  passed. Needs a restart of Claude Code and OpenCode.
+  - Fresh connections: M3 reads the page through the agent API with its path,
+    then the node is found. Before, about one of six connections opened at
+    once answered `agent_only`; now 36 of 36 calls passed.
+  - The first stack or grid of a new page makes its height `fit-content`.
+  - Grid: `rowHeight` (px, equal, fit), `align`, `cellAlign` for an item, no
+    empty row in a new grid. Found on the way: Framer stretches a frame or a
+    component to its cell and ignores its px size, M3 keeps the size now.
 - Temporary ids of `dsl.apply` live as long as the connection: use new
   ones for every component.
 - Drafts to remove when not needed: `/m3-lib-sections`, `/lib-menu-test`
@@ -245,8 +251,10 @@ menu, cards; neutral frame, Inter, one accent; steps: 1 button + menu, 2 hero,
 ## Next step
 
 - The first set of the section library is ready (button, menu, 3 heroes,
-  3 cards), all checked in a browser. Candidates: the next sections (urgent while the DSL
-  works), a trial of the official Framer MCP. Scope of the two changes:
+  3 cards), all checked in a browser. The designer
+  stopped the library here (22.12.2026): no new sections. No open
+  OpenSpec change. Left out, not approved: component
+  parameters of the type "border", blank screenshots of fresh instances. Also a trial of the official Framer MCP. Scope of the two changes:
   1. `m3-framer-api-5-2-1`: see above. Reading l10n group by group was
      dropped: `l10n.groups` counts all groups anyway.
   2. `m3-vulcan-canvas`: SVG insertion (`addSVG`, check live first, it takes
