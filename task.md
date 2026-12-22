@@ -14,7 +14,7 @@ prefixed `fd_`.
 The MCP itself never calls an LLM. The connected client model is the
 generator; this server is the writer / inspector.
 
-## Status (2026-12-09)
+## Status (2026-12-22)
 
 **M2 is retired.** Its successor is M3 (`fr_catalog` / `fr_context` /
 `fr_do`), which covers both M1 (CMS) and M2 (design). No further work in
@@ -61,8 +61,68 @@ Done on 09.12.2026:
   restart the OpenCode log shows `framer-m3` connected with 3 tools and
   no M1/M2 servers.
 
+Done on 22.12.2026 (research and live tests only; no code changed, nothing
+published, no form submitted):
+
+**framer-api 5.2.1** (17.12.2026; M3 is on 5.2.0), found by diffing the
+packages, the official changelog does not mention it:
+
+- `agent.applyChanges`, `readProject`, `getSystemPrompt`, `getContext` are
+  `@deprecated`: "Will be removed soon. Switch to the Framer MCP instead".
+  No date. In M3 this hits `dsl.apply`, `dsl.read_project`, `dsl.context`
+  and the `dsl:*` / `guide:*` topics. CMS, `design.*`, publishing, branches,
+  analytics, redirects, l10n and the other `dsl.*` ops are not marked.
+- New error code `PROJECT_VIEW_ONLY`; `listLocalizationGroups` is stable.
+- Official Framer MCP: `https://mcp.framer.com/mcp`, only OAuth is
+  documented (no project key); its tool list is not published. Not tried.
+- Server API is free only during beta; per-use pricing is expected.
+
+**Component library in a separate project.** New project `dimentia` added to
+the M3 registry (`lenekob-test` inserts from it by `insertURL`):
+
+- Works without DSL: insertion, variants (by id and by name), text and color
+  parameters, a color taken from the library's color style.
+- Colors can be lost: 4 of 8 `interactive-space` components (`Menu Link`,
+  `Card V2`, `Button`, `Service Menu Item`) have `var(--token-…)` without a
+  fallback in their module, so the color is empty in another project. The
+  cause is unknown; check the module of every library component.
+- Forms do not fit a library: the submit address
+  (`api.framer.com/forms/v1/forms/<id>/submit`) is fixed in the library
+  module, so entries would most likely go to the library project (read from
+  the code, not tested by sending). No way to override it on the site found.
+- `dsl.make_component_local` gives the form its own address, but
+  `formSubmitButtonId` is lost and setting it again fails with a Framer
+  internal error (tried twice). Linking by hand in the editor not checked.
+
+**M3 defects found:**
+
+- `dsl.apply` fails with "Cannot read properties of null (reading
+  'variables')" when one call creates a component and a variable in it: M3
+  reads the scope before it exists. Workaround: two calls.
+- `design.set_attributes` drops unknown argument names and still reports
+  success (`changed: []`), e.g. `attributes` instead of `friendly`.
+- `design.list_components` right after an edit can return the `insertURL` of
+  the previous build.
+- In a new connection `design.add_component_instance` returned `agent_only`
+  for a frame on `/m3-library-test`; it worked in the connection that had
+  created the page.
+
 ## Next step
 
+- Proposed, not approved yet (OpenSpec changes in `framer-api-audit`):
+  1. `m3-framer-api-5-2-1`: bump, `PROJECT_VIEW_ONLY` error, l10n group by
+     group, guides cached on disk before the methods go away, plus the
+     defects above.
+  2. `m3-vulcan-canvas`: SVG insertion (`addSVG`, check live first, it takes
+     no parent), upload from disk, exact position / image fill / gradient /
+     border / font, screenshot to a file. Then `references/framer.md` in the
+     existing `vulcan` skill (one skill, no copy in M3) and a trial poster on
+     `lenekob-test`.
+- Suggested direction: add nothing new on top of the DSL; put reusable
+  sections (hero, cards, menus, buttons) into the library while the DSL
+  works; build forms per site or keep them in a site template (copying a
+  template with a form is not checked); use the official MCP for the rest.
+- Restart Claude Code and OpenCode so M3 loads `dimentia`.
 - HOMEPC: add the GitHub remote in `E:/Projects/framer-api-audit`
   (`git remote add origin https://github.com/ozymandi/framer-api-audit.git`,
   `git fetch origin`, `git branch -u origin/main main`), then pull. If
@@ -82,6 +142,12 @@ Done on 09.12.2026:
   or remove the entries (designer's call).
 - `lenekob-test` now has a draft locale `uk` (id `qI9NvFWh5`), created for
   the l10n test; the API cannot remove locales, only the Framer UI can.
+- Test leftovers to keep or delete (designer's call): in `lenekob-test` the
+  draft page `/m3-library-test` and the local component `Lib Form`; in
+  `dimentia` the components `Lib Submit`, `Lib Badge`, `Lib Form` and the
+  color style `Brand`.
+- The `dimentia` key was pasted into a chat whose history `claude-sync` may
+  sync; reissue it if that is not wanted.
 - `find-dl.mjs` with a plaintext key is no longer in the repo root.
 
 ## Phase history
