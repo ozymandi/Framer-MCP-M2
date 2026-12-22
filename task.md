@@ -194,17 +194,40 @@ menu, cards; neutral frame, Inter, one accent; steps: 1 button + menu, 2 hero,
   `dsl.apply` finds the variables of a component; `design.add_frame` without a
   fill is transparent; the page frame keeps its height. 248 unit tests and 117
   live checks passed. Needs a restart of Claude Code and OpenCode.
-- Step 3, cards (service, project, article): mockup first, then the build.
+- Step 3, cards, built from the mockup approved 22.12.2026: `Card service`
+  (Default with hover, No link), `Card project`, `Card article` (Default with
+  hover). The width fills the column, no phone or tablet variants. Checked by
+  render on the draft `/lib-cards-test` in `lenekob-test` at column widths 352,
+  361 and 335: sizes match the mockup, texts, photos, icon and colors are set
+  from the site. Hover checked as a render of the variant, not in a browser.
+  Accepted by the designer (22.12.2026).
+  - The icon is an SVG text parameter (`LibIcon.tsx` in `dimentia`, a mask):
+    single-colour icons only, the color is the accent.
+  - The service card has parameters `Border` and `Border hover` (color, width
+    and style together). A color variable inside `border` draws nothing in
+    Framer: the parameter must be of the type "border", which only the classic
+    `addVariables` creates, not the DSL. From a site: `$control__border="1px
+    solid #3A3E48"` or { borderColor, borderWidth, borderStyle }; the form
+    { color, width, style } is silently lost.
+  - Photos over about 5 MB show up late or never in M3 screenshots.
+- M3 fix after the archive, commit `49de983`, pushed: parameters of an instance placed
+  before the connection were not found on a cold connection; M3 now reads the
+  node first (`readyControls`). 249 unit tests, canvas live section 37 passed.
+- Known limit: with several connections at once some land on a fresh Framer
+  server, where the classic API does not see a node of a page not opened yet.
+  M3 answers `agent_only` then (2 of 6 calls), nothing is lost silently.
+  Repeating the call later helps. Candidate for an automatic retry.
 - Temporary ids of `dsl.apply` live as long as the connection: use new
   ones for every component.
 - Drafts to remove when not needed: `/m3-lib-sections`, `/lib-menu-test`
-  (older builds of the menu), `/lib-hero-test`, all in `lenekob-test`.
+  (older builds of the menu), `/lib-hero-test`,
+  `/lib-cards-test`, all in `lenekob-test`.
 
 ## Next step
 
-- Step 3 of the section library: mockup of the cards. No open OpenSpec
-  change. Candidates: the section
-  library (needs the designer to choose sections; urgent while the DSL
+- The first set of the section library is ready (button, menu, 3 heroes,
+  3 cards). Not done: hover and clicks of the cards in a browser (needs
+  `dimentia` published). Candidates: the next sections (urgent while the DSL
   works), a trial of the official Framer MCP. Scope of the two changes:
   1. `m3-framer-api-5-2-1`: see above. Reading l10n group by group was
      dropped: `l10n.groups` counts all groups anyway.
